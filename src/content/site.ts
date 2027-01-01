@@ -1,3 +1,5 @@
+import { projects } from './projects'
+import { articles } from './articles'
 export const services = [
   [
     'mvp',
@@ -31,7 +33,7 @@ export const services = [
   ],
   [
     'ai',
-    'AI products',
+    'AI product systems',
     'Put automation to work on a specific task.',
     'Start with a repetitive decision and a set of examples someone has already reviewed. For a support inbox, that could mean sorting messages and suggesting a reply.',
     'We compare suggestions with human decisions, inspect failures and design a review step. Unclear cases stay with a person. We agree what data can leave your system before testing.',
@@ -39,23 +41,33 @@ export const services = [
     'How do we decide whether AI helps?',
     'Compare the time spent reviewing suggestions with doing the task manually. Track costly mistakes separately from small edits.',
   ],
-]
-export const pages = {
+] as const
+export type Service = (typeof services)[number]
+export const pages: Record<string, [string, string]> = {
+  ...Object.fromEntries<[string, string]>(
+    projects.map((p) => [
+      '/work/' + p.slug,
+      [p.name + ' \u2014 concept study', p.summary],
+    ]),
+  ),
+  ...Object.fromEntries<[string, string]>(
+    articles.map((a) => ['/insights/' + a.slug, [a.title, a.summary]]),
+  ),
   '/': [
     'Product Design & Software Development Studio',
     'Arkon is an independent studio in Musanze, Rwanda. We help founders design, build and launch MVPs, SaaS platforms and AI products.',
   ],
   '/work': [
     'Work',
-    'Explore four interface studies showing how Arkon approaches product decisions across analytics, subscriptions, design and automation.',
+    'Three fictional case studies explore booking, billing and support. They illustrate design and engineering decisions and do not represent client engagements.',
   ],
   '/services': [
     'Services',
     'Choose a starting point for your product, from scoping a first release to designing an interface or building a subscription platform.',
   ],
   '/process': [
-    'Process',
-    'See how we move from a founder’s first question to a tested product, with a decision to make at each step.',
+    'Arkon School',
+    'Learn how to shape, design and build a digital product through short readings and hands-on exercises.',
   ],
   '/studio': [
     'Studio',
@@ -63,13 +75,13 @@ export const pages = {
   ],
   '/insights': [
     'Insights',
-    'A field guide for founders deciding what belongs in the first release of a digital product.',
+    'Field notes on product strategy, design, engineering and AI for people building software.',
   ],
   '/contact': [
     'Start a project',
     'Tell us who you’re building for, where the product stands and what you need help deciding.',
   ],
-  ...Object.fromEntries(
+  ...Object.fromEntries<[string, string]>(
     services.map(([id, name, line, body]) => [
       '/services/' + id,
       [name, line + ' ' + body.split(/[.?] /)[0] + '.'],
@@ -103,3 +115,5 @@ export const steps = [
     'We check the release together, document how to run it and review early feedback against the question we started with.',
   ],
 ]
+
+export const serviceLinks = services.map(([id, name]) => [id, name] as const)

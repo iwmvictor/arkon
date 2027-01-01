@@ -1,0 +1,236 @@
+.routeCurtain,
+.customCursor,
+.peek {
+  display: none;
+}
+.previewRow {
+  position: relative;
+  z-index: 2;
+}
+.previewRow button {
+  width: 100%;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.count {
+  font-variant-numeric: tabular-nums;
+}
+.readingProgress {
+  position: fixed;
+  z-index: 6;
+  inset: 0 0 auto;
+  height: 3px;
+  pointer-events: none;
+  background: var(--red);
+  transform-origin: left;
+  transform: scaleX(var(--read, 0));
+}
+@media (forced-colors: active) {
+  .readingProgress {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+@media (forced-colors: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #8a786b #f4ecdf;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .routeCurtain {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: var(--red);
+    transform: scaleY(0);
+    transform-origin: top;
+    z-index: 10;
+    pointer-events: none;
+  }
+  ::view-transition {
+    pointer-events: none;
+  }
+  ::view-transition-group(arkon-page) {
+    animation-duration: 0.44s;
+    animation-timing-function: var(--ease);
+  }
+  ::view-transition-image-pair(arkon-page) {
+    background: var(--red);
+  }
+  ::view-transition-old(arkon-page),
+  ::view-transition-new(arkon-page) {
+    height: 100%;
+    object-fit: none;
+    background: var(--surface);
+    object-position: top;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(arkon-page) {
+    animation: page-exit 0.38s cubic-bezier(0.65, 0, 0.25, 1) both;
+  }
+  ::view-transition-new(arkon-page) {
+    animation: page-enter 0.42s 0.055s cubic-bezier(0.65, 0, 0.25, 1) both;
+  }
+  @keyframes page-exit {
+    from {
+      clip-path: inset(0);
+    }
+    to {
+      clip-path: inset(0 0 0 100%);
+    }
+  }
+  @keyframes page-enter {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  .story h2,
+  .projectCard h3 span {
+    transition: transform 0.25s var(--ease);
+  }
+  .projectCard:is(:hover, :focus-visible) h3 span {
+    transform: translate(3px, -3px);
+  }
+  .story:is(:hover, :focus-visible) h2 {
+    transform: translateX(5px);
+  }
+  .featured:is(:hover, :focus-visible) h2 {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-pointer],
+  html[data-pointer] * {
+    cursor: none;
+  }
+  html[data-pointer] :is(input, textarea, select, label, dialog, dialog *) {
+    cursor: auto;
+  }
+  .customCursor[data-mode] {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 100;
+    i,
+    span {
+      position: absolute;
+      top: 0;
+      left: 0;
+      translate: -50% -50%;
+      border-radius: 50%;
+      will-change: transform;
+    }
+    i {
+      width: 7px;
+      height: 7px;
+      background: var(--red);
+      box-shadow: 0 0 0 1px white;
+    }
+    span {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border: 1px solid #bd3f2caa;
+      font: 500 13px Geist;
+      transition:
+        width 0.16s,
+        height 0.16s,
+        background-color 0.16s;
+    }
+    &[data-mode='link'] span {
+      width: 42px;
+      height: 42px;
+      background: #e84b3214;
+    }
+    &[data-mode='label'] span {
+      width: 62px;
+      height: 62px;
+      background: var(--action);
+      color: white;
+    }
+  }
+  .button:not(.light):not(:focus-visible) {
+    translate: var(--mx, 0px) var(--my, 0px);
+  }
+  .screen,
+  .featured {
+    position: relative;
+    isolation: isolate;
+  }
+  :is(.art, .screen, .featured)::after {
+    position: absolute;
+    content: '';
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      180px circle at var(--px) var(--py),
+      #fff3,
+      transparent
+    );
+    transition: opacity 0.25s;
+  }
+  .screen::after {
+    background: radial-gradient(
+      170px circle at var(--px) var(--py),
+      #e84b3212,
+      transparent
+    );
+  }
+  [data-lit]::after {
+    opacity: 1;
+  }
+  .peek {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 134px;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transform: translate(var(--px, 0), var(--py, 0)) rotate(-4deg) scale(0.88);
+    transition:
+      opacity 0.18s,
+      scale 0.25s var(--ease);
+    box-shadow: 0 8px 24px #16100c24;
+    scale: 0.92;
+  }
+  .peek[data-show] {
+    opacity: 1;
+    scale: 1;
+  }
+  @media (max-width: 900px) {
+    .peek {
+      display: none;
+    }
+  }
+}
+
+.projectIndex {
+  position: relative;
+  z-index: 1;
+}
