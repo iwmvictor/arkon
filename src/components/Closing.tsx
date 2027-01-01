@@ -27,6 +27,9 @@ export function Closing() {
   )
 }
 export function Footer() {
+
+  const cyear = new Date().getFullYear()
+
   return (
     <footer className="wrap frame">
       <div>
@@ -59,7 +62,7 @@ export function Footer() {
         <a href={'mailto:' + email}>{email}</a>
       </div>
       <small className="finePrint">
-        <span>&copy; Arkon</span>
+        <span>&copy; {cyear} arkonmade</span>
         <Link href="/privacy/">Privacy</Link>
         <Link href="/terms/">Terms</Link>
       </small>
