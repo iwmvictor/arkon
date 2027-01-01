@@ -1,3 +1,4 @@
+import { verification } from '@/lib/verification'
 import RouteMotion from '@/components/RouteMotion'
 import CustomCursor from '@/components/CustomCursor'
 import SmoothScroll from '@/components/SmoothScroll'
@@ -10,12 +11,7 @@ import '@/styles/globals.scss'
 
 export const metadata = {
   metadataBase: new URL(origin),
-  verification: {
-    google: process.env.SITE_VERIFICATION_ID || undefined,
-    other: process.env.BING_SITE_VERIFICATION_ID
-      ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION_ID }
-      : undefined,
-  },
+  verification,
   icons: { icon: '/arkon.svg' },
 }
 export default function Layout({ children }: { children: ReactNode }) {

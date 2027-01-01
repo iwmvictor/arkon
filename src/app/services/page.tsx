@@ -40,6 +40,37 @@ export default function Route() {
           </div>
         </section>
       ))}
+      <section className="wrap block split">
+        <h2>Planning your first product</h2>
+        <div>
+          <h3>Can I start without a technical cofounder?</h3>
+          <p>
+            Yes. Bring a customer problem and an example of how someone handles
+            it today. For a booking tool, that might be a calendar and a message
+            thread. We turn that example into a user flow you can test before
+            committing to a build.
+          </p>
+          <h3>Do I need a prototype or a working MVP?</h3>
+          <p>
+            A prototype lets you watch someone choose a date and request a
+            booking. A working MVP lets you find out whether they follow through
+            when a real slot is available.{' '}
+            <Link href="/insights/first-release/">
+              See how to choose the first features.
+            </Link>
+          </p>
+          <h3>What affects software development cost and timing?</h3>
+          <p>
+            A simple booking request might need one form and an email. Live
+            availability adds calendar integration and a way to handle competing
+            requests. We agree on those requirements, the budget and the release
+            plan together before development starts.
+          </p>
+          <Link className="accent" href="/contact/">
+            Discuss your project &#8594;
+          </Link>
+        </div>
+      </section>
     </Page>
   )
 }

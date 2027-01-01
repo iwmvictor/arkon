@@ -1,3 +1,5 @@
+import AnalyticsChoice from './AnalyticsChoice'
+import { gtm } from '@/lib/verification'
 import SmokeText from './SmokeText'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -71,6 +73,7 @@ export function Footer() {
         <span>&copy; {cyear} arkonmade</span>
         <Link href="/privacy/">Privacy</Link>
         <Link href="/terms/">Terms</Link>
+        {gtm && <AnalyticsChoice id={gtm} />}
       </small>
     </footer>
   )

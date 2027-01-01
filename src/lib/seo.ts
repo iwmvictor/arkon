@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { pages } from '@/content/site'
-import { email } from '@/content/navigation'
+import { email, socials } from '@/content/navigation'
 
 const configuredOrigin = new URL(
   process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://arkonmade.com',
@@ -19,7 +19,11 @@ if (
 export const origin = configuredOrigin.origin
 export const url = (path: string) => origin + path + (path === '/' ? '' : '/')
 const titles: Record<string, string> = {
-  '/services': 'Product Design and Engineering Services',
+  '/services': 'Product Design and Software Development Services',
+  '/services/design': 'UI and UX Design for Startups',
+  '/services/saas': 'SaaS Development and Subscription Billing',
+  '/services/ai': 'AI Integration and Workflow Automation',
+  '/contact': 'Contact Arkon in Musanze, Rwanda',
   '/insights': 'Product, Design and Engineering Insights',
   '/studio': 'Product Studio in Musanze, Rwanda',
   '/process': 'Arkon School for Product Builders',
@@ -34,7 +38,13 @@ export function metadataFor(path: string): Metadata {
     title,
     description,
     alternates: { canonical: url(path) },
-    openGraph: { title, description, url: url(path), type: 'website', images },
+    openGraph: {
+      title,
+      description,
+      url: url(path),
+      type: path.startsWith('/insights/') ? 'article' : 'website',
+      images,
+    },
     twitter: { card: 'summary', title, description, images },
   }
 }
@@ -44,7 +54,11 @@ export function schemaFor(path: string) {
     '@type': 'Organization',
     '@id': origin + '/#studio',
     name: 'Arkon',
-    url: origin,
+    alternateName: 'Arkonmade',
+    logo: origin + '/arkon.svg',
+    sameAs: socials.map(([, href]) => href),
+    description: pages['/'][1],
+    url: url('/'),
     email,
     address: {
       '@type': 'PostalAddress',
@@ -74,7 +88,13 @@ export function schemaFor(path: string) {
       }
     : undefined
   const mainEntity = path.startsWith('/services/')
-    ? { '@type': 'Service', name, provider: publisher }
+    ? {
+        '@type': 'Service',
+        name,
+        description,
+        url: url(path),
+        provider: publisher,
+      }
     : undefined
   return {
     '@context': 'https://schema.org',

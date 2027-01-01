@@ -6,7 +6,7 @@ Confirm the production origin in .env.example. Override SITE_URL in .env before 
 
 Contact prepares a mailto draft on the visitor’s device. No data is stored on a server. Sending depends on the visitor's configured mail client. A direct address is provided. A hosted inbox workflow would require a delivery provider, abuse controls and a privacy review.
 
-The root layout reads SITE_VERIFICATION_ID and BING_SITE_VERIFICATION_ID at build time. These public values appear as google-site-verification and msvalidate.01. Keep the supplied verification documents at their exact paths. Rebuild after any token change. No tracking script runs. GTM_ID, GSC_ID and IDXNOW_ID are not consumed as runtime settings. No IndexNow submission has been sent.
+Set SITE_VERIFICATION_ID or GSC_ID to the Google Search Console HTML token. Duplicate tokens are emitted once. Set BING_SITE_VERIFICATION_ID and AHREF_SITE_VERIFICATION_ID for Bing and Ahrefs. Keep the matching Ahrefs file and IDXNOW_ID.txt public verification file, using the actual key as its filename. The release tests check configured files. No IndexNow submissions are sent. GTM_ID enables a voluntary footer control. No tag loads before opt-in. Audit the container and privacy disclosures before launch. Rebuild after changing .env.
 
 ## Previous Vite baseline
 

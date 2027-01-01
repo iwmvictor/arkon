@@ -24,3 +24,17 @@ Use these as editorial targets. Search volumes and rankings are unknown.
 | /contact/ | contact Arkon | start a project | Enquire |
 
 Build generates canonical HTML, social metadata, Organization and WebPage JSON-LD, plus Service on service pages and Article on individual readings. Visible examples and questions describe actual tasks. Replace studies with approved case material as it becomes available. Track impressions and enquiries by landing page after launch before adding pages.
+## Keyword review and publishing decisions
+
+The supplied CSV contains 1,242 ideas. The companion keyword-review.csv is an internal triage sheet. It records candidate destinations for branded and relevant high-priority queries. Lower-priority ideas remain in a research backlog. These categories are editorial judgments, not search volume or evidence of ranking. The SEO Keywords map compared 88 high-priority queries and three additional ideas against the 18 existing pages. Review the suggestions against the actual business before publishing. A word overlap with Kigali does not establish an office there.
+
+| Additional search intent | Destination | What the reader gets |
+| --- | --- | --- |
+| MVP scoping for nontechnical founders | /services/ | Deciding whether to prototype or build a working product |
+| What affects software development cost | /services/ | Calendar integration and competing requests as scope examples |
+| SaaS billing and permissions design | /services/saas/ | Ownership, subscription changes and invitations |
+| AI support inbox automation | /services/ai/ | How a reviewer handles uncertain drafts |
+| How to save form progress | /insights/interrupted-forms/ | Recovery after an interruption |
+| When to escalate an AI reply | /insights/review-queue/ | Examples of decisions that need human review |
+
+Serve the same content to people and crawlers. The optional /llms.txt summary uses the page registry and links back to canonical HTML. It is a discovery aid. It cannot require any AI service to index or quote the site. Preserve the fictional status of the concept studies. Keep WorkFrom travel and venue searches separate. Check Search Console impressions and actual enquiries by landing page before broadening geographic or industry claims.

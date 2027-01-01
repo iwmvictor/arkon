@@ -4,7 +4,7 @@ export const services = [
   [
     'mvp',
     'MVP development',
-    'Test the smallest useful version of your idea.',
+    'MVP development for startups begins with one question. What would a customer do to show they need your product?',
     'Which assumption would change your plans if it proved wrong? We start there. For a booking product, the first test might be whether customers reserve a slot before speaking to someone.',
     'We map the route from choosing a time to receiving confirmation. We build that path first, including what happens when a slot disappears. Reminders and loyalty schemes can wait.',
     'A prioritised scope, clickable prototype, working application and launch checklist.',
@@ -14,7 +14,7 @@ export const services = [
   [
     'saas',
     'SaaS engineering',
-    'Build the systems behind a subscription product.',
+    'Our SaaS development work connects subscription billing, team permissions and the web application your customers use every day.',
     'A subscription connects people, permissions and money. We map who owns the account, who pays and what each member can see before designing the data model.',
     'For a team workspace, we trace an invitation from email to first login. We check expired links, duplicate invites and access after a plan change. These cases shape the API and billing rules.',
     'An architecture map, backend APIs, subscription flows, an admin interface and handover notes.',
@@ -24,7 +24,7 @@ export const services = [
   [
     'design',
     'Product design',
-    'Make complex tasks easier to complete.',
+    'Our UI and UX design services help teams test a prototype, improve onboarding and build a consistent design system.',
     'Where do people hesitate? We compare what customers describe with what the interface asks them to do. A confusing onboarding flow often starts with a question the customer cannot answer yet.',
     'We sketch alternatives, prototype the most promising route and put it in front of users. Then we document the decisions, from the order of fields to error recovery and keyboard behaviour.',
     'User flows, an interactive prototype, responsive layouts and reusable component specifications.',
@@ -34,7 +34,7 @@ export const services = [
   [
     'ai',
     'AI product systems',
-    'Put automation to work on a specific task.',
+    'We build AI workflow automation for tasks like support triage, with a review queue for decisions that need human judgment.',
     'Start with a repetitive decision and a set of examples someone has already reviewed. For a support inbox, that could mean sorting messages and suggesting a reply.',
     'We compare suggestions with human decisions, inspect failures and design a review step. Unclear cases stay with a person. We agree what data can leave your system before testing.',
     'A feasibility assessment, evaluation examples, a working integration and a review interface.',
@@ -63,7 +63,7 @@ export const pages: Record<string, [string, string]> = {
   ],
   '/services': [
     'Services',
-    'Choose a starting point for your product, from scoping a first release to designing an interface or building a subscription platform.',
+    'Explore product strategy, UI and UX design, MVP development, SaaS engineering and AI integration for startup teams.',
   ],
   '/process': [
     'Arkon School',
@@ -75,17 +75,14 @@ export const pages: Record<string, [string, string]> = {
   ],
   '/insights': [
     'Insights',
-    'Field notes on product strategy, design, engineering and AI for people building software.',
+    'Practical guides to MVP scoping, accessible form design, SaaS permissions and human review in AI workflows.',
   ],
   '/contact': [
     'Start a project',
     'Tell us who you’re building for, where the product stands and what you need help deciding.',
   ],
   ...Object.fromEntries<[string, string]>(
-    services.map(([id, name, line, body]) => [
-      '/services/' + id,
-      [name, line + ' ' + body.split(/[.?] /)[0] + '.'],
-    ]),
+    services.map(([id, name, line]) => ['/services/' + id, [name, line]]),
   ),
 }
 export const steps = [

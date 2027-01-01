@@ -8,7 +8,7 @@ export default function Work() {
     <Page path="/work">
       <section className="wrap block gallery stack">
         {projects.map((p) => (
-          <ProjectCard key={p.slug} project={p} />
+          <ProjectCard heading="h2" key={p.slug} project={p} />
         ))}
       </section>
     </Page>

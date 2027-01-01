@@ -13,9 +13,10 @@ export default function Route() {
         </div>
         <div>
           <p>
-            Founders often come to us with a problem and several ways to solve
-            it. We bring design and engineering into the first conversation so
-            the cost of a decision is visible while it’s still easy to change.
+            Arkon also goes by Arkonmade. Founders often come to us with a
+            problem and several ways to solve it. We bring design and
+            engineering into the first conversation so the cost of a decision is
+            visible while it’s still easy to change.
           </p>
           <p className="scrollCopy">
             For us, craft shows up in the details someone relies on. A form

@@ -21,9 +21,8 @@ export default function Home() {
           Products become companies<span>.</span>
         </h1>
         <p>
-          We’re a product design and software development studio
-          <br className="wide" /> in Musanze, Rwanda. We help founders build and
-          launch.
+          Arkon is a product design and software development studio in Musanze,
+          Rwanda. We help founders launch MVPs, SaaS platforms and AI products.
         </p>
         <div className="actions">
           <Start />

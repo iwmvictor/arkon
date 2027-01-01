@@ -2,14 +2,20 @@ import type { NextConfig } from 'next'
 
 // Static App Router pages include inline bootstrap scripts. Block inline DOM
 // event handlers separately while preserving prerendering and hydration.
+const tags = process.env.GTM_ID?.trim()
+  ? ' https://www.googletagmanager.com'
+  : ''
+const analytics = tags
+  ? ' https://*.google-analytics.com https://*.analytics.google.com'
+  : ''
 const productionPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline'" + tags,
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob:" + tags + analytics,
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self'" + tags + analytics,
   "object-src 'none'",
   "base-uri 'none'",
   "frame-ancestors 'none'",
@@ -18,6 +24,24 @@ const productionPolicy = [
 
 const config: NextConfig = {
   trailingSlash: true,
+  // Ahrefs verifies an extensionless file at the exact URL supplied.
+  skipTrailingSlashRedirect: true,
+  async redirects() {
+    return [
+      {
+        source:
+          '/:page((?!ahrefs_[a-f0-9]{64}$|[.]well-known/|_next/)(?:[^/]+/)*[^/.]+$)',
+        destination: '/:page/',
+        permanent: true,
+      },
+      {
+        source:
+          '/:file((?![.]well-known/|_next/)(?:[^/]+/)*[^/]+[.][a-zA-Z0-9]+)/',
+        destination: '/:file',
+        permanent: true,
+      },
+    ]
+  },
   poweredByHeader: false,
   devIndicators: false,
   async headers() {

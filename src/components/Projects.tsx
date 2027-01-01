@@ -63,15 +63,21 @@ export function Artwork({ project: p }: { project: Project }) {
     </div>
   )
 }
-export function ProjectCard({ project: p }: { project: Project }) {
+export function ProjectCard({
+  project: p,
+  heading: Heading = 'h3',
+}: {
+  project: Project
+  heading?: 'h2' | 'h3'
+}) {
   return (
     <Link className="projectCard" href={'/work/' + p.slug + '/'}>
       <Artwork project={p} />
       <div>
         <small>Concept study · {p.category}</small>
-        <h3>
+        <Heading>
           {p.name} <span>↗</span>
-        </h3>
+        </Heading>
         <p>{p.summary}</p>
       </div>
     </Link>

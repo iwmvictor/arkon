@@ -34,7 +34,9 @@ test('route crossfade, article progress and history position', async ({
   await expect
     .poll(() => progress.evaluate((el) => Number(el.ariaValueNow)))
     .toBeGreaterThan(0)
-  await page.locator('footer').scrollIntoViewIfNeeded()
+  // Keep scrolling through Lenis so its in-flight wheel animation cannot
+  // overwrite a native scrollIntoView call.
+  await page.mouse.wheel(0, await page.evaluate(() => document.body.scrollHeight))
   await expect(progress).toHaveAttribute('aria-valuenow', '100')
   await page.goBack()
   await expect(card).toBeVisible()
