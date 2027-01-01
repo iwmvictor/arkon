@@ -18,13 +18,15 @@ function Menu({ path }: { path: string }) {
     if (!open) return
     const wide = matchMedia('(min-width: 801px)')
     const close = () => toggle(false)
-    function outside(e: PointerEvent) {
+    function outside(e: Event) {
       if (!header.current?.contains(e.target as Node)) close()
     }
     document.addEventListener('pointerdown', outside)
+    document.addEventListener('focusin', outside)
     wide.addEventListener('change', close)
     return () => {
       document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('focusin', outside)
       wide.removeEventListener('change', close)
     }
   }, [open])
@@ -32,9 +34,6 @@ function Menu({ path }: { path: string }) {
     <header
       ref={header}
       className="wrap frame"
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) toggle(false)
-      }}
       onKeyDown={(e) => {
         if (e.key === 'Escape' && open) {
           toggle(false)
@@ -53,7 +52,12 @@ function Menu({ path }: { path: string }) {
         {open ? 'Close' : 'Menu'}
         <span aria-hidden="true" />
       </button>
-      <nav id="nav" aria-label="Main" className={open ? 'open' : ''}>
+      <nav
+        data-lenis-prevent=""
+        id="nav"
+        aria-label="Main"
+        className={open ? 'open' : ''}
+      >
         {navigation.map(([url, label]) => (
           <Link
             key={url}

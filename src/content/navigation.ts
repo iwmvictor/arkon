@@ -7,3 +7,10 @@ export const navigation = [
   ['/process', 'School'],
   ['/insights', 'Insights'],
 ] as const
+
+export const socials = [
+  ['Instagram', 'https://www.instagram.com/arkonmade/'],
+  ['Dribbble', 'https://dribbble.com/arkonmade'],
+  ['Behance', 'https://www.behance.net/arkonmade'],
+  ['GitHub', 'https://github.com/arkonmade'],
+] as const

@@ -16,7 +16,7 @@ The project gallery uses a native modal, keyboard arrows and horizontal swipes. 
 
 ## Phase C
 
-Use the named React ViewTransition boundary in Page for regular App Router navigation. RouteMotion provides a short GSAP curtain when the native API is unavailable. A slow import falls back to immediate navigation. Browser history and hash jumps remain under framework control.
+Use the named React ViewTransition boundary in Page for regular App Router navigation. Pages crossfade with a slight vertical shift. RouteMotion animates the incoming heading and copy with GSAP when the native API is unavailable. A slow import falls back to immediate navigation. Browser history and hash jumps remain under framework control.
 
 CustomCursor loads pointer behaviour only for fine pointers with hover, normal colours and motion enabled. Pointer labels describe links and the gallery. Mouse movement over the project list reveals a decorative thumbnail. Keyboard, touch and native form controls retain their standard interactions.
 

@@ -1,3 +1,5 @@
+'use client'
+import { useRotation } from './useRotation'
 import { steps } from '@/content/site'
 import Link from 'next/link'
 const values = [
@@ -15,6 +17,10 @@ const values = [
   ],
 ]
 export function Approach() {
+  const { index, set, control, running } = useRotation(
+    steps.length,
+    'process stages',
+  )
   return (
     <section id="approach" className="wrap block approach">
       <small className="eyebrow">How we work</small>
@@ -27,18 +33,39 @@ export function Approach() {
         From the first customer interview to the release review, we make each
         decision together.
       </p>
-      <div className="processFlow">
+      {control}
+      <div className="processFlow" data-running={running}>
         <svg
           viewBox="0 0 900 400"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <path d="M18 18 V116 Q18 158 60 158 H124 C150 158 133 123 166 123 H330 C456 123 377 18 486 18 V114 Q486 158 530 158 H558 V264 Q558 298 592 298 H630" />
+          <defs>
+            <linearGradient id="flowColor">
+              <stop stopColor="#f09a36" />
+              <stop offset=".48" stopColor="#e84b32" />
+              <stop offset="1" stopColor="#af295c" />
+            </linearGradient>
+          </defs>
+          <path
+            id="flowPath"
+            pathLength="100"
+            d="M18 18 V116 Q18 158 60 158 H124 C150 158 133 123 166 123 H330 C456 123 377 18 486 18 V114 Q486 158 530 158 H558 V264 Q558 298 592 298 H630"
+          />
+          <use href="#flowPath" stroke="url(#flowColor)" />
         </svg>
         <ol>
           {steps.map(([title, q, copy], i) => (
-            <li key={title}>
-              <span>0{i + 1}</span>
+            <li key={title} data-active={index === i}>
+              <span>
+                <button
+                  aria-label={`0${i + 1} ${title}`}
+                  aria-pressed={index === i}
+                  onClick={() => set(i)}
+                >
+                  0{i + 1}
+                </button>
+              </span>
               <h3>{title}</h3>
               <p>{q}</p>
               <p>{copy}</p>

@@ -95,7 +95,7 @@ header.frame {
   padding-block: 8px;
 }
 .accent:hover {
-  text-decoration: underline;
+  color: #962711;
 }
 .pair,
 .gallery,
@@ -393,7 +393,7 @@ header.frame {
   font-size: 14px;
 }
 .previewLink:hover {
-  text-decoration: underline;
+  color: #962711;
 }
 .show .screen {
   max-width: 984px;
@@ -635,7 +635,7 @@ footer.frame a {
   text-decoration: none;
 }
 footer.frame a:not(.logo):hover {
-  text-decoration: underline;
+  color: #962711;
 }
 @media (min-width: 901px) {
   .pair .choices {
@@ -885,7 +885,7 @@ html:has(dialog[open]) {
   min-height: 44px;
 }
 .viewerBar button:hover {
-  text-decoration: underline;
+  color: #962711;
 }
 @media (min-width: 901px) {
   .processFlow svg {

@@ -13,7 +13,7 @@ const files = execFileSync(
 )
   .split('\0')
   .filter((file) =>
-    /^(?:(?:src|scripts|tests|docs)\/.+\.(?:tsx?|jsx?|mjs|scss|css|md)|public\/(?:arkon\.svg|control\.jpg|school\.svg|ui-home\.svg|fonts\/.+\.(?:woff2|otf))|package(?:-lock)?\.json|(?:next|playwright)\.config\.ts|eslint\.config\.js|tsconfig\.json|README\.md|AGENTS\.md|\.gitignore|\.env\.example)$/.test(
+    /^(?:(?:src|scripts|tests|docs)\/.+\.(?:tsx?|jsx?|mjs|scss|css|md)|public\/(?:[\w-]+\.(?:html|xml|txt)|icons\.svg|favicon\.svg|arkon\.svg|control\.jpg|school\.svg|ui-home\.svg|fonts\/.+\.(?:woff2|otf))|package(?:-lock)?\.json|(?:next|playwright)\.config\.ts|eslint\.config\.js|tsconfig\.json|README\.md|AGENTS\.md|\.gitignore|\.env\.example)$/.test(
       file,
     ),
   )

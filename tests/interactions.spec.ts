@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test'
 
-test('route wipe, article progress and history position', async ({ page }) => {
+test('route crossfade, article progress and history position', async ({
+  page,
+}) => {
   await page.goto('/insights/')
   await expect(page.locator('html')).toHaveClass(/lenis/)
   await page.evaluate(() =>

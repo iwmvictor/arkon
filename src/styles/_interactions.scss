@@ -95,15 +95,19 @@ header .button {
   padding: 0 18px;
 }
 nav {
+  align-self: stretch;
+  align-items: stretch;
   gap: clamp(20px, 3vw, 48px);
   a {
     position: relative;
     padding: 12px 0;
+    display: flex;
+    align-items: center;
     &::after {
       content: '';
       position: absolute;
       left: 0;
-      bottom: 7px;
+      bottom: -1px;
       height: 2px;
       width: 100%;
       background: var(--red);
@@ -189,13 +193,14 @@ nav {
     overflow: auto;
     background: #fffefa;
     border: 1px solid var(--line);
-    border-radius: 16px;
-    box-shadow: 0 18px 40px #2410031a;
+    border-inline: 0;
+    box-shadow: 0 18px 32px -24px #24100345;
+    overscroll-behavior: contain;
     visibility: hidden;
     pointer-events: none;
     opacity: 0;
     transform-origin: top right;
-    transform: translateY(-8px) scale(0.94, 0.75);
+    transform: translateY(-12px);
     transition:
       transform 0.3s var(--ease),
       opacity 0.2s,
@@ -208,13 +213,7 @@ nav {
         opacity 0.18s,
         transform 0.22s var(--ease);
     }
-    a:last-child {
-      border-bottom: none;
-    }
-    a::after {
-      width: 20px;
-      bottom: 4px;
-    }
+
     &.open {
       visibility: visible;
       pointer-events: auto;
@@ -231,8 +230,8 @@ nav {
         }
       }
     }
-    &:not(.open) a {
-      visibility: hidden;
+    &:not(.open) {
+      interactivity: inert;
     }
   }
 }

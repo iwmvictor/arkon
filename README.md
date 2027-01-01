@@ -27,3 +27,7 @@ The primary application uses the Next.js App Router, TypeScript and Sass. Instal
 - After building, run `npx playwright install chromium` once and `npm test`. To use installed Chrome instead, set `PLAYWRIGHT_CHANNEL=chrome`. Tests launch a separate production server on port 4317.
 
 Routes and metadata live under `src/app`. Shared UI lives in `src/components`, content in `src/content` and global SCSS in `src/styles`. See [deployment notes](docs/integrations.md).
+
+## Release checks
+
+Run `npm run release:check` to lint, type-check, build, run the production browser suite and snapshot the source. Use `npm run backup` for just the local snapshot and restore comparison. See the [launch checklist](docs/launch.md) for the outstanding external steps.

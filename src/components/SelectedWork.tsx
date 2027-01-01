@@ -1,10 +1,13 @@
 'use client'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useRotation } from './useRotation'
 import { projects } from '@/content/projects'
 import { Artwork, ProjectCard } from './Projects'
 export default function SelectedWork() {
-  const [index, set] = useState(0)
+  const { index, set, control, hold } = useRotation(
+    projects.length,
+    'case studies',
+  )
   return (
     <section className="wrap block pair">
       <div className="projectIndex">
@@ -33,8 +36,9 @@ export default function SelectedWork() {
             </div>
           ))}
         </div>
+        {control}
       </div>
-      <div aria-live="polite">
+      <div onFocus={() => hold(true)} onBlur={() => hold(false)}>
         <ProjectCard key={index} project={projects[index]} />
       </div>
     </section>

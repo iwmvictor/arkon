@@ -1,3 +1,4 @@
+import { socials } from '../src/content/navigation'
 import { expect, test } from '@playwright/test'
 import { resolve } from 'node:path'
 import type Axe from 'axe-core'
@@ -36,6 +37,10 @@ test('production metadata, internal destinations and security headers', async ({
       )) {
       if (anchor.startsWith('mailto:')) continue
       const target = new URL(anchor, page.url())
+      if (target.origin !== new URL(page.url()).origin) {
+        expect(socials.map(([, url]) => url)).toContain(anchor)
+        continue
+      }
       expect(paths, path + ' → ' + anchor).toContain(target.pathname)
     }
     if (['/privacy/', '/terms/'].includes(path)) {
@@ -91,5 +96,19 @@ test('automated accessibility scan', async ({ page }) => {
       }))
     })
     expect.soft(issues, path).toEqual([])
+  }
+})
+
+test('public verification documents are served unchanged', async ({
+  request,
+}) => {
+  const { readdir, readFile } = await import('node:fs/promises')
+  const files = await readdir('public')
+  for (const file of files.filter((f) => /\.(html|txt|xml)$/.test(f))) {
+    const result = await request.get('/' + file, { maxRedirects: 0 })
+    expect(result.status()).toBe(200)
+    expect(
+      (await result.body()).equals(await readFile(resolve('public', file))),
+    ).toBe(true)
   }
 })

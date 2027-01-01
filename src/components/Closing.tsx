@@ -2,7 +2,7 @@ import SmokeText from './SmokeText'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Start } from './Brand'
-import { navigation, email } from '@/content/navigation'
+import { navigation, email, socials } from '@/content/navigation'
 import { serviceLinks } from '@/content/site'
 export function Closing() {
   return (
@@ -27,7 +27,6 @@ export function Closing() {
   )
 }
 export function Footer() {
-
   const cyear = new Date().getFullYear()
 
   return (
@@ -61,6 +60,13 @@ export function Footer() {
         <Link href="/contact/">Start a project ↗</Link>
         <a href={'mailto:' + email}>{email}</a>
       </div>
+      <section aria-label="Social profiles" className="socials">
+        {socials.map(([name, url]) => (
+          <a key={name} href={url}>
+            {name} <span aria-hidden="true">&#8599;</span>
+          </a>
+        ))}
+      </section>
       <small className="finePrint">
         <span>&copy; {cyear} arkonmade</span>
         <Link href="/privacy/">Privacy</Link>

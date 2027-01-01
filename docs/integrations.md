@@ -6,7 +6,7 @@ Confirm the production origin in .env.example. Override SITE_URL in .env before 
 
 Contact prepares a mailto draft on the visitor’s device. No data is stored on a server. Sending depends on the visitor's configured mail client. A direct address is provided. A hosted inbox workflow would require a delivery provider, abuse controls and a privacy review.
 
-No tracking is installed. Verify ownership in Search Console and Bing Webmaster Tools using DNS, then submit /sitemap.xml. Consider Umami only after agreeing on analytics requirements. Firecrawl and keyword research are editorial tools.
+The root layout reads SITE_VERIFICATION_ID and BING_SITE_VERIFICATION_ID at build time. These public values appear as google-site-verification and msvalidate.01. Keep the supplied verification documents at their exact paths. Rebuild after any token change. No tracking script runs. GTM_ID, GSC_ID and IDXNOW_ID are not consumed as runtime settings. No IndexNow submission has been sent.
 
 ## Previous Vite baseline
 
