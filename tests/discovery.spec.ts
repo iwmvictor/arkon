@@ -53,21 +53,46 @@ test('public verification and discovery without JS', async ({
 })
 test('textarea stays fixed and GTM requires opt-in', async ({ page }) => {
   let loads = 0
-  await page.route('https://www.googletagmanager.com/**', async (route) => {
-    loads++
-    await route.fulfill({
-      contentType: 'application/javascript',
-      body: 'void 0',
-    })
-  })
+  await page.route(
+    /https:\/\/(www.googletagmanager.com|analytics.ahrefs.com)\//,
+    async (route) => {
+      loads++
+      await route.fulfill({
+        contentType: 'application/javascript',
+        body: 'void 0',
+      })
+    },
+  )
   await page.goto('/contact/')
-  await expect(page.locator('textarea')).toHaveCSS('resize', 'none')
-  await expect(page.locator('form button')).toBeEnabled()
-  expect(loads).toBe(0)
-  if (process.env.GTM_ID) {
-    await page.getByRole('button', { name: /Allow Google Tag Manager/ }).click()
-    await expect.poll(() => loads).toBe(1)
+  const count =
+    Number(!!process.env.GTM_ID) + Number(!!process.env.AHREFS_ANALYTICS_KEY)
+  if (!count) {
+    await expect(page.locator('.consent')).toHaveCount(0)
+    return
   }
+  await page.getByRole('button', { name: 'Decline analytics' }).click()
+  await page.reload()
+  const next = page.getByRole('button', { name: 'Continue' })
+  await expect(next).toBeEnabled()
+  await expect(page.locator('.consent')).toHaveCount(0)
+  await page.getByText('Ask a question', { exact: true }).click()
+  await next.click()
+  await expect(page.locator('textarea')).toHaveCSS('resize', 'none')
+  await expect(page.locator('select')).toHaveCount(0)
+  expect(loads).toBe(0)
+  await page.getByRole('button', { name: 'Cookie preferences' }).click()
+  await page.getByRole('button', { name: 'Accept analytics' }).click()
+
+  await expect.poll(() => loads).toBe(count)
+  await page.reload()
+  await expect.poll(() => loads).toBe(2 * count)
+  await page.getByRole('button', { name: 'Cookie preferences' }).click()
+  await Promise.all([
+    page.waitForEvent('load'),
+    page.getByRole('button', { name: 'Decline analytics' }).click(),
+  ])
+  await expect(next).toBeEnabled()
+  expect(loads).toBe(2 * count)
 })
 
 test('canonical slash rules preserve file URLs', async ({ request }) => {

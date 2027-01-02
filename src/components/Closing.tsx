@@ -11,9 +11,8 @@ export function Closing() {
     <section className="wrap block closing">
       <small className="eyebrow">Ready to build?</small>
       <h2>
-        Your next product is
-        <br />
-        one conversation away.
+        What should your customers
+        <br /> be able to do next?
       </h2>
       <p>
         Tell us what you’re building. We’ll help you work out what to test
@@ -73,7 +72,7 @@ export function Footer() {
         <span>&copy; {cyear} arkonmade</span>
         <Link href="/privacy/">Privacy</Link>
         <Link href="/terms/">Terms</Link>
-        {gtm && <AnalyticsChoice id={gtm} />}
+        <AnalyticsChoice id={gtm} ahrefs={process.env.AHREFS_ANALYTICS_KEY} />
       </small>
     </footer>
   )

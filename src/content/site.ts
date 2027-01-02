@@ -75,11 +75,11 @@ export const pages: Record<string, [string, string]> = {
   ],
   '/insights': [
     'Insights',
-    'Practical guides to MVP scoping, accessible form design, SaaS permissions and human review in AI workflows.',
+    'Choose a web designer in Rwanda, write a clearer brief and plan what to build. Explore MVP scoping, accessible form design, SaaS permissions and human review in AI workflows.',
   ],
   '/contact': [
     'Start a project',
-    'Tell us who you’re building for, where the product stands and what you need help deciding.',
+    'Tell us where you’re stuck. We’ll help you frame the next decision, whether you have a first sketch or a product people already use.',
   ],
   ...Object.fromEntries<[string, string]>(
     services.map(([id, name, line]) => ['/services/' + id, [name, line]]),

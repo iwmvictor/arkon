@@ -47,7 +47,9 @@ export function bindPointer(cursor: HTMLElement) {
     const button = target.closest<HTMLElement>(
       '.button:not(.light):not(:disabled)',
     )
-    const surface = target.closest<HTMLElement>('.art,.screen,.featured')
+    const surface = target.closest<HTMLElement>(
+      '.art,.screen,.featured,.studioGrid button,.outcomes .quarters>div',
+    )
     const thumbnail =
       (target.closest<HTMLElement>('[data-project]')
         ?.nextElementSibling as HTMLElement | null) ?? null

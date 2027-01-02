@@ -1,3 +1,4 @@
+import Contours from '@/components/Contours'
 import { Approach, Principles } from '@/components/Approach'
 import { Closing } from '@/components/Closing'
 import Facts from '@/components/Facts'
@@ -15,10 +16,12 @@ export default function Home() {
   return (
     <Page path="/">
       <section className="hero wrap frame">
+        <Contours />
+        <span className="cutout" aria-hidden="true" />
         <h1>
-          Ideas become products.
+          Find out what customers need.
           <br />
-          Products become companies<span>.</span>
+          Build what they’ll use<span>.</span>
         </h1>
         <p>
           Arkon is a product design and software development studio in Musanze,

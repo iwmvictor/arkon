@@ -41,7 +41,14 @@ export default function Route() {
         </section>
       ))}
       <section className="wrap block split">
-        <h2>Planning your first product</h2>
+        <div>
+          <h2>Planning your first product</h2>
+          <p>
+            <Link href="/insights/web-designer-rwanda/">
+              Do you need a web designer, graphic designer or developer? →
+            </Link>
+          </p>
+        </div>
         <div>
           <h3>Can I start without a technical cofounder?</h3>
           <p>

@@ -1,6 +1,10 @@
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 export const metadata = {
-  title: 'Page missing | Arkon',
+  ...pageMetadata(
+    'Page missing | Arkon',
+    'This page could not be found. Visit Arkon’s homepage to explore services, work and insights.',
+  ),
   robots: { index: false },
 }
 export default function Missing() {

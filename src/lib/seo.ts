@@ -23,30 +23,50 @@ const titles: Record<string, string> = {
   '/services/design': 'UI and UX Design for Startups',
   '/services/saas': 'SaaS Development and Subscription Billing',
   '/services/ai': 'AI Integration and Workflow Automation',
-  '/contact': 'Contact Arkon in Musanze, Rwanda',
+  '/contact': 'Start a Project in Musanze, Rwanda',
   '/insights': 'Product, Design and Engineering Insights',
   '/studio': 'Product Studio in Musanze, Rwanda',
   '/process': 'Arkon School for Product Builders',
   '/work': 'Work and Concept Case Studies',
   '/services/mvp': 'MVP Development for Startups',
 }
-export function metadataFor(path: string): Metadata {
-  const [name, description] = pages[path]
-  const title = (titles[path] || name) + ' | Arkon'
-  const images = [origin + '/control.jpg']
+const image = {
+  url: origin + '/og-image.jpeg',
+  width: 1403,
+  height: 736,
+  type: 'image/jpeg',
+  alt: 'The Arkon logo surrounded by portraits and product icons with the words “People. Products. Possibilities.”',
+}
+
+export function pageMetadata(
+  title: string,
+  description: string,
+  path?: string,
+): Metadata {
+  const canonical = path ? url(path) : undefined
   return {
     title,
     description,
-    alternates: { canonical: url(path) },
+    alternates: canonical ? { canonical } : undefined,
     openGraph: {
       title,
       description,
-      url: url(path),
-      type: path.startsWith('/insights/') ? 'article' : 'website',
-      images,
+      siteName: 'Arkon',
+      url: canonical,
+      type: path?.startsWith('/insights/') ? 'article' : 'website',
+      images: [image],
     },
-    twitter: { card: 'summary', title, description, images },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [{ url: image.url, alt: image.alt }],
+    },
   }
+}
+export function metadataFor(path: string): Metadata {
+  const [name, description] = pages[path]
+  return pageMetadata((titles[path] || name) + ' | Arkon', description, path)
 }
 export function schemaFor(path: string) {
   const [name, description] = pages[path]
@@ -102,6 +122,7 @@ export function schemaFor(path: string) {
       org,
       {
         '@type': 'WebPage',
+        image: image.url,
         '@id': url(path) + '#page',
         isPartOf: { '@id': website['@id'] },
         breadcrumb,
@@ -112,6 +133,7 @@ export function schemaFor(path: string) {
         mainEntity: path.startsWith('/insights/')
           ? {
               '@type': 'Article',
+              image: image.url,
               headline: name,
               description,
               url: url(path),

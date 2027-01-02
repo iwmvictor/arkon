@@ -3,6 +3,8 @@
 @use 'interactions';
 @use 'editorial';
 @use 'experience';
+@use 'showcase';
+@use 'finish';
 .hero {
   text-align: center;
   padding: clamp(70px, 7vw, 120px) 0 clamp(72px, 7vw, 114px);

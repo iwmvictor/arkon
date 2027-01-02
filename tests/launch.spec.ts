@@ -30,6 +30,45 @@ test('production metadata, internal destinations and security headers', async ({
       .getAttribute('content')
     expect(description).toBeTruthy()
     descriptions.add(description!)
+    const tags = await page.evaluate(() =>
+      Object.fromEntries(
+        Array.from(document.querySelectorAll('meta'), (node) => [
+          node.getAttribute('property') || node.name,
+          node.content,
+        ]),
+      ),
+    )
+    const canonical = await page
+      .locator('link[rel="canonical"]')
+      .getAttribute('href')
+    const image = new URL('/og-image.jpeg', canonical!).href
+    expect(tags).toMatchObject({
+      'og:url': canonical,
+      'og:type':
+        path.startsWith('/insights/') && path !== '/insights/'
+          ? 'article'
+          : 'website',
+      'og:title': await page.title(),
+      'og:description': description,
+      'og:image': image,
+      'og:image:width': '1403',
+      'og:image:height': '736',
+      'og:image:alt': expect.any(String),
+      'twitter:card': 'summary_large_image',
+      'twitter:image': image,
+      'twitter:image:alt': tags['og:image:alt'],
+      'twitter:title': await page.title(),
+      'twitter:description': description,
+    })
+    for (const file of ['favicon.svg', 'favicon.png']) {
+      await expect(
+        page.locator('link[rel="icon"][href="/' + file + '"]'),
+      ).toHaveCount(1)
+    }
+    await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+      'href',
+      '/favicon.png',
+    )
     for (const anchor of await page
       .locator('a[href]')
       .evaluateAll((links) =>

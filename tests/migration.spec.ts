@@ -43,7 +43,9 @@ for (const path of Object.keys(pages)) {
 test('menu, product switcher and service enquiry', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 820 })
   await page.goto('/')
-  await page.locator('.switch button').nth(1).click()
+  if (await page.locator('.finePrint button').count())
+    await page.getByText('Decline analytics').click()
+  await page.locator('.studioGrid button').nth(1).click()
   await expect(page.locator('.bar')).toContainText('Subscriptions')
   const menu = page.locator('.menu')
   await menu.click()
@@ -51,17 +53,25 @@ test('menu, product switcher and service enquiry', async ({ page }) => {
   await expect(menu).toBeFocused()
   await menu.click()
   await page.locator('nav').getByText('Services').click()
+  await expect(page).toHaveURL(/\/services\/$/)
   await page.locator('main [href="/services/saas/"]').click()
   await page.locator('main .button').click()
-  await expect(page.locator('select')).toHaveValue('SaaS engineering')
+  const next = page.getByRole('button', { name: 'Continue' })
+  await next.click()
+  await expect(
+    page.getByRole('combobox', { name: 'Service', exact: true }),
+  ).toHaveValue('SaaS engineering')
   await expect(page.locator('form')).toHaveJSProperty('noValidate', false)
-  expect(
-    await page
-      .locator('form')
-      .evaluate((form: HTMLFormElement) => form.checkValidity()),
-  ).toBe(false)
-  await page.fill('input', 'Example')
+  await next.click()
+  await expect(page.locator('textarea')).toBeVisible()
   await page.fill('textarea', 'A project brief')
+  await next.click()
+  await page.getByRole('button', { name: 'Back' }).click()
+  await expect(page.locator('textarea')).toHaveValue('A project brief')
+  await next.click()
+  await next.click()
+  await page.fill('input', 'Example')
+  await expect(page.locator('.draft')).toContainText('A project brief')
   expect(
     await page
       .locator('form')
@@ -70,7 +80,10 @@ test('menu, product switcher and service enquiry', async ({ page }) => {
   await page.goBack()
   await expect(page.locator('h1')).toHaveText('SaaS engineering')
   await page.goForward()
-  await expect(page.locator('select')).toHaveValue('SaaS engineering')
+  await next.click()
+  await expect(
+    page.getByRole('combobox', { name: 'Service', exact: true }),
+  ).toHaveValue('SaaS engineering')
 })
 test('crawler endpoints and missing routes', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text()

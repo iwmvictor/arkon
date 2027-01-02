@@ -14,7 +14,7 @@ export default function ArticleList() {
         ))}
       </div>
       <div aria-live="polite">
-        {articles
+        {[...articles.slice(4), ...articles.slice(0, 4)]
           .filter((a) => filter === 'All' || a.category === filter)
           .map((a, i) => (
             <Link

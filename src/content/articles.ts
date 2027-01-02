@@ -99,5 +99,109 @@ export const articles = [
       ],
     ],
   },
+  {
+    slug: 'design-brief',
+    category: 'Design',
+    title: 'What to ask before a designer starts work',
+    summary:
+      '“Surprise me” can sound like trust. A better brief gives both of you a way to recognise the right design when you see it.',
+    sections: [
+      [
+        'Two designers, one drink',
+        'Imagine two designers quoting the same price for a drinks label. Both hear “I trust you. Surprise me.” One opens a design file. The other asks who buys the drink, what they usually order and what they want to be different the next morning.',
+      ],
+      [
+        'Find the moment that matters',
+        'The founder describes someone out with friends who wants to join the round and wake up clear-headed. Suddenly the shelf matters. A pale green can with a leaf might look right in a health shop. Would that buyer feel at home holding it at a crowded bar? The second designer brings back a label that looks like it belongs on the bar menu. The founder can explain why it fits.',
+      ],
+      [
+        'Write a brief you can disagree with',
+        'Complete this sentence together. “When ___ happens, our buyer wants ___, but ___ gets in the way.” Now write down the alternative they use today. Ask what the brand should sound like to that person and which impression would make them walk away. Get a real example for every adjective. “Confident” could mean a bold headline or a quiet statement of ingredients.',
+      ],
+      [
+        'Take the same test to a screen',
+        'A tour operator asks for a modern website. The useful detail is that guests keep messaging to ask whether a hike is suitable for children. Put the minimum age, distance and difficulty beside the departure time. Ask a parent to choose a trip and explain the choice. You now have a test for a better design before anyone debates the colour of the booking button.',
+      ],
+    ],
+  },
+  {
+    slug: 'web-designer-rwanda',
+    category: 'Design',
+    title: 'How to choose a web designer in Rwanda',
+    summary:
+      'A graphic designer, web designer and web developer solve different problems. Use one customer journey to decide where your budget belongs.',
+    sections: [
+      [
+        'Start with the last enquiry you lost',
+        'Suppose you run a tour company in Musanze. A visitor asks for prices on WhatsApp, waits a few hours and books elsewhere. Before you request a new website, open the page on a phone. Can you find the price, check whether the trip fits your group and request a date without leaving the page? Write down the first place you get stuck.',
+      ],
+      [
+        'When a graphic designer can help',
+        'If the tour looks different on the flyer, the vehicle and the website, a graphic designer can give people a way to recognise it across all three. Ask for examples at the size your customers actually see. A beautiful poster may be illegible as a small image shared in a message.',
+      ],
+      [
+        'When to hire a web designer or web developer',
+        'A web designer can organise the offer, show the price clearly and prototype the enquiry on a small screen. A web developer connects that interface to the tools behind it. If two guides can reserve the same vehicle, ask how the system handles the second booking. A team offering both should be able to show you the journey from the guest’s phone to the guide’s calendar.',
+      ],
+      [
+        'Compare quotes on the same terms',
+        'When looking for a web developer in Rwanda, give each candidate the same task. Ask what a guest sees if the connection drops just after submitting. Who gets the enquiry? Who can change a price? What happens when you move hosting? Ask for a breakdown of content, design, development, testing and ongoing costs. That makes a small quote with missing work easier to spot.',
+      ],
+      [
+        'Make the handover part of the decision',
+        'Before signing, agree who owns the domain, hosting account, design files and source code. Ask to update one trip with the team watching. If you can publish the change yourself and confirm that a test request arrives, you have evidence the site will work on an ordinary busy morning.',
+      ],
+    ],
+  },
+  {
+    slug: 'tech-school-rwanda',
+    category: 'Learning',
+    title: 'Choosing a tech school in Rwanda',
+    summary:
+      'Before choosing a web development course, try a small project. What you struggle with will tell you which kind of teaching to look for.',
+    sections: [
+      [
+        'Choose a task you can demonstrate',
+        'Build a page that lets a guest request a place on a weekend walk. Show the date, price and remaining places. Let the guest choose a group size. Decide what should happen if the group is too large. You can start with pencil and paper.',
+      ],
+      [
+        'Look for feedback on your decisions',
+        'Ask a friend to book for three people. Stay quiet and watch what they do. If they stop at the price, check whether the page explains that it is per person. A useful design course should give you opportunities to watch people try your work, revise it and explain why the revision helped.',
+      ],
+      [
+        'Ask how the course teaches failure',
+        'If you want to study web development, ask a tutor what happens when two guests request the last place. A good answer will help you distinguish a page that looks complete from an application that handles real bookings. Ask to see a student project and the feedback that improved it.',
+      ],
+      [
+        'Decide what support you need',
+        'Compare the weekly schedule, device requirements, cost, language of instruction and time available for individual review. If a credential matters to you, verify exactly who issues it. Arkon School offers self-guided exercises in product design and software development. Use them to try the work before committing to a taught programme.',
+      ],
+    ],
+  },
+  {
+    slug: 'homepage-copy',
+    category: 'Product',
+    title: 'What makes a homepage worth reading?',
+    summary:
+      'Give buyers a reason to stay, then answer the questions that stand between them and a decision.',
+    sections: [
+      [
+        'Write the sentence your customer wants to say',
+        'A workshop owner rarely wants “a powerful inventory dashboard”. They want to tell a customer, while the customer is still on the phone, whether the spare part is in stock. Put that moment in the headline. “Check the shelf before you promise a repair” gives the reader a specific reason to continue.',
+      ],
+      [
+        'Let the next question set the length',
+        'A buyer might now ask whether the stock count includes parts already promised to another job. Show an example with six parts in the drawer, four reserved and two available. A screen with those three numbers earns its space. A paragraph about innovation does little to help the buyer decide.',
+      ],
+      [
+        'Tell the whole story where the risk is highest',
+        'Changing inventory software raises harder questions. Can the owner import old records? Can a mechanic correct an entry without seeing margins? What happens during an outage? Give each concern a heading and a direct answer. Say what remains manual. Someone ready to switch will use these details to decide whether to bring the rest of the team into the conversation.',
+      ],
+      [
+        'Check what the reader remembers',
+        'Give a potential buyer the page for a minute, then close it. Ask what would change in their working day, what they would still worry about and what they would do next. Rewrite the first answer they could not give. Keep the examples that helped them explain the product in their own words.',
+      ],
+    ],
+  },
 ] as const
 export type Article = (typeof articles)[number]

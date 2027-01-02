@@ -10,12 +10,12 @@ const analytics = tags
   : ''
 const productionPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'" + tags,
+  "script-src 'self' 'unsafe-inline' https://analytics.ahrefs.com" + tags,
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:" + tags + analytics,
   "font-src 'self'",
-  "connect-src 'self'" + tags + analytics,
+  "connect-src 'self' https://analytics.ahrefs.com" + tags + analytics,
   "object-src 'none'",
   "base-uri 'none'",
   "frame-ancestors 'none'",

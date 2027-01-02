@@ -38,3 +38,16 @@ The supplied CSV contains 1,242 ideas. The companion keyword-review.csv is an in
 | When to escalate an AI reply | /insights/review-queue/ | Examples of decisions that need human review |
 
 Serve the same content to people and crawlers. The optional /llms.txt summary uses the page registry and links back to canonical HTML. It is a discovery aid. It cannot require any AI service to index or quote the site. Preserve the fictional status of the concept studies. Keep WorkFrom travel and venue searches separate. Check Search Console impressions and actual enquiries by landing page before broadening geographic or industry claims.
+
+## Local search additions
+
+Preserve the original keyword list. These additional phrases are editorial ideas without measured volumes.
+
+| Reader question | Destination | Scope |
+| --- | --- | --- |
+| Web designer in Rwanda, web developer in Rwanda, graphic designer or developer, website design in Musanze | /insights/web-designer-rwanda/ | Compare the skills a booking website needs. No claim of a separate graphic design business. |
+| Tech school in Rwanda, web development course, learn product design | /insights/tech-school-rwanda/ | A course selection exercise. Arkon School provides self-guided practice. |
+| What to ask a designer, design brief questionnaire | /insights/design-brief/ | A fictional drinks label brief, then a practical booking example. |
+| Homepage copy that converts, how long should homepage copy be | /insights/homepage-copy/ | Answer a real buyer question with a concrete example. |
+
+Before adding a client or launch count to the homepage, confirm the reporting period, evidence, scope and permission to publish. Until then the outcome section describes decisions a buyer can make.

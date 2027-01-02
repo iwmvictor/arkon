@@ -36,7 +36,10 @@ test('route crossfade, article progress and history position', async ({
     .toBeGreaterThan(0)
   // Keep scrolling through Lenis so its in-flight wheel animation cannot
   // overwrite a native scrollIntoView call.
-  await page.mouse.wheel(0, await page.evaluate(() => document.body.scrollHeight))
+  await page.mouse.wheel(
+    0,
+    await page.evaluate(() => document.body.scrollHeight),
+  )
   await expect(progress).toHaveAttribute('aria-valuenow', '100')
   await page.goBack()
   await expect(card).toBeVisible()
@@ -74,7 +77,7 @@ test('pointer follows context, bounds magnets and disables on preference change'
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(cursor).toBeHidden()
   await expect(page.locator('html')).not.toHaveAttribute('data-pointer', '')
-  await expect(page.locator('.count').first()).toContainText('04')
+  await expect(page.locator('.outcomes .quarters a')).toHaveCount(4)
 })
 
 test('form fields retain the system cursor and anchors land on the correct section', async ({
@@ -84,7 +87,7 @@ test('form fields retain the system cursor and anchors land on the correct secti
   await expect(page.locator('html')).toHaveClass(/lenis/)
   await page.locator('header .button').hover()
   await expect(page.locator('.customCursor span')).toBeVisible()
-  await page.locator('input').hover()
+  await page.locator('input').first().hover()
   await expect(page.locator('.customCursor span')).toBeHidden()
   await page.goto('/services/mvp/')
   await page.locator('main a[href="/studio/#approach"]').click()
@@ -102,7 +105,9 @@ test('touch devices never activate pointer decoration', async ({
     viewport: { width: 375, height: 812 },
   })
   await page.goto('/')
-  await page.locator('.switch button').last().tap()
+  if (await page.locator('.finePrint button').count())
+    await page.getByText('Decline analytics').tap()
+  await page.locator('.studioGrid button').last().tap()
   await expect(page.locator('.bar')).toContainText('Review queue')
   await expect(page.locator('.customCursor span')).toBeHidden()
   await expect(page.locator('html')).not.toHaveClass(/lenis/)

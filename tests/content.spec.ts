@@ -9,7 +9,7 @@ test('capabilities, project selection and gallery keyboard controls', async ({
     'Components',
     'Review queue',
   ].entries()) {
-    await page.locator('.switch button').nth(i).click()
+    await page.locator('.studioGrid button').nth(i).click()
     await expect(page.locator('.bar')).toContainText(heading)
   }
   await page.locator('.serviceMenu button').last().click()

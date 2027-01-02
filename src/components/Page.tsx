@@ -1,3 +1,4 @@
+import Contours from '@/components/Contours'
 import { ViewTransition } from 'react'
 import ReadingProgress from './ReadingProgress'
 import Link from 'next/link'
@@ -8,9 +9,9 @@ const headlines: Record<string, string> = {
   '/work': 'Selected work',
   '/services': 'Design and development',
   '/process': 'Arkon School',
-  '/studio': 'The future is crafted.',
-  '/insights': 'Insights',
-  '/contact': 'What are you building?',
+  '/studio': 'Know what to build before you commit.',
+  '/insights': 'Decisions behind better products',
+  '/contact': 'What would you like to change?',
 }
 export default function Page({
   path,
@@ -35,6 +36,8 @@ export default function Page({
         />
         {path !== '/' && (
           <section className="wrap intro">
+            <Contours />
+            <span className="cutout" aria-hidden="true" />
             <small>
               <Link href="/">Home</Link> /{' '}
               {parent && <Link href={parent + '/'}>{pages[parent][0]} / </Link>}

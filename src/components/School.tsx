@@ -35,14 +35,19 @@ export default function School({ full = false }: { full?: boolean }) {
         />
         <div>
           <h2>
-            Learn to build.
+            Practise on a problem
             <br />
-            Build to ship.
+            you can solve today.
           </h2>
           <p>
             Arkon School is a space to practise product decisions. Take one
             problem from a first sketch to a working system, one exercise at a
             time.
+          </p>
+          <p>
+            <Link href="/insights/tech-school-rwanda/">
+              Choosing a tech school in Rwanda? Try a project first. →
+            </Link>
           </p>
           {!full && (
             <Link className="accent" href="/process/">

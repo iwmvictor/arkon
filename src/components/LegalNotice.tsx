@@ -1,14 +1,15 @@
 import { email } from '@/content/navigation'
 import Link from 'next/link'
-import { url } from '@/lib/seo'
+import { pageMetadata } from '@/lib/seo'
 
 export function reviewMetadata(path: string, title: string) {
   return {
-    title: title + ' | Arkon',
-    description:
+    ...pageMetadata(
+      title + ' | Arkon',
       title + ' is awaiting publication. Contact Arkon with questions.',
+      path,
+    ),
     robots: { index: false, follow: true },
-    alternates: { canonical: url(path) },
   }
 }
 export default function LegalNotice({ title }: { title: string }) {
